@@ -53,11 +53,11 @@ feature:
     # that image instead of the spectral code (which would give 680/710 and 785/815 the same grey).
     prompt: Choose your color   # label above the color chips
     swatches:
-      - {image: cytoliner-410-450.jpg, label: CytoLiner&trade; 410/450, em: 450, colors: ["#A1F6F3", "#2EEBE4", "#1E9994"]}
-      - {image: cytoliner-495-510.jpg, label: CytoLiner&trade; 495/510, em: 510, colors: ["#A7F6A7", "#3BEB3C", "#269927"]}
-      - {image: cytoliner-570-590.jpg, label: CytoLiner&trade; 570/590, em: 590, colors: ["#F69B9E", "#EB2127", "#991519"]}
-      - {image: cytoliner-650-675.jpg, label: CytoLiner&trade; 650/675, em: 675, colors: ["#F696F6", "#EB16EA", "#990E98"]}
-      - {image: cytoliner-680-710.jpg, label: CytoLiner&trade; 680/710, em: 710, colors: ["#D093F6", "#960FEB", "#620A99"]}
+      - {image: cytoliner-410-450.jpg, label: CytoLiner&trade; 410/450, em: 450, colors: ["#9FF6F6", "#2AEBEA", "#1B9998"]}
+      - {image: cytoliner-495-510.jpg, label: CytoLiner&trade; 495/510, em: 510, colors: ["#92F693", "#0DEB0E", "#089909"]}
+      - {image: cytoliner-570-590.jpg, label: CytoLiner&trade; 570/590, em: 590, colors: ["#F68E8F", "#EB0506", "#990304"]}
+      - {image: cytoliner-650-675.jpg, label: CytoLiner&trade; 650/675, em: 675, colors: ["#F693F6", "#EB0FEA", "#990A98"]}
+      - {image: cytoliner-680-710.jpg, label: CytoLiner&trade; 680/710, em: 710, colors: ["#DB8FF6", "#AE06EB", "#710499"]}
       # No image yet: shows the "Image coming soon" placeholder; color follows the spectral code until there is an image to sample
       - {label: CytoLiner&trade; 785/815, em: 815}
 
