@@ -58,8 +58,7 @@ feature:
       - {image: cytoliner-570-590.jpg, label: CytoLiner&trade; 570/590, em: 590, colors: ["#F68E8F", "#EB0506", "#990304"]}
       - {image: cytoliner-650-675.jpg, label: CytoLiner&trade; 650/675, em: 675, colors: ["#F693F6", "#EB0FEA", "#990A98"]}
       - {image: cytoliner-680-710.jpg, label: CytoLiner&trade; 680/710, em: 710, colors: ["#DB8FF6", "#AE06EB", "#710499"]}
-      # No image yet: shows the "Image coming soon" placeholder; color follows the spectral code until there is an image to sample
-      - {label: CytoLiner&trade; 785/815, em: 815}
+      - {image: cytoliner-785-815.jpg, label: CytoLiner&trade; 785/815, em: 815, colors: ["#9BF6D7", "#20EBA6", "#15996C"]}
 
 sections:
   - type: portfolio
