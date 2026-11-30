@@ -100,8 +100,8 @@ sections:
         text: Live and dead stains plus apoptosis and necrosis assays for microscopy and flow cytometry.
         image: cat-cell-viability.jpg
         href: https://biotium.com/technology/cell-viability-apoptosis/
-      - title: TrueBlack&reg;
-        text: Quench lipofuscin autofluorescence and cut nonspecific background for cleaner IF and western blots.
+      - title: TrueBlack&reg; Background Reducers
+        text: Quench lipofuscin autofluorescence and other sources of background. Options for IF and western blotting.
         image: cat-trueblack.jpg
         href: https://biotium.com/technology/trueblack-fluorescence-background-reducing-reagents/
 
