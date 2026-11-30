@@ -1433,7 +1433,7 @@ label: Biotium – ASCB Cell Bio 2026 Landing Page
   }
   /* Living edges: each cell body is redrawn every frame as a fan of thin wedges whose outer radius ripples, so the membrane
      flexes and breathes like a real cell. Three slow waves (2, 3 and 4 lobes) per cell, stronger while it is lit or held. */
-  var NW = 22, OS = 300, OFF = OS / 2, WC = [], WS = [], fno = 0;
+  var NW = 48, OS = 300, OFF = OS / 2, WC = [], WS = [], fno = 0;
   for (var wi = 0; wi <= NW; wi++) { WC.push(Math.cos(wi / NW * 6.2832)); WS.push(Math.sin(wi / NW * 6.2832)); }
   /* Each cell keeps its own warped bitmap and re-ripples it about 15 times a second (staggered across cells), which looks fluid and costs a quarter as much */
   function warp(sp, src, c, t) {
