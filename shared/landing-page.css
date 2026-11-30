@@ -599,3 +599,18 @@
     @media (max-width: 900px) {
       .bt-bar-inner .bt-nav { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); }
     }
+    /* ===== Phone pass ===== */
+    @media (max-width: 900px) {
+      /* Text links get a 44px-tall tap area without moving anything (padding in, equal negative margin out) */
+      .bt-link-arrow, .bt-footer-link, .bt-footer-legal-link { padding-top: 12px; padding-bottom: 12px; margin-top: -12px; margin-bottom: -12px; }
+      .bt-footer-links { row-gap: var(--bt-s-6); }
+      /* Form fields at 16px so iPhones don't zoom the page when one is tapped */
+      .bt-rec-field input, .bt-rec-field textarea { font-size: var(--bt-fs-md); }
+    }
+    @media (max-width: 560px) {
+      /* Product cards: the whole card is the link, so the arrow goes and the text gets its width back */
+      .bt-cat-card .bt-card-go { display: none; }
+      /* Biotium Choice tooltip opens leftward from the badge so it never runs off the right edge */
+      .bt-choice-tip { left: auto; right: -8px; transform: none; max-width: 180px; }
+      .bt-choice-tip::after { left: auto; right: 12px; transform: none; }
+    }
