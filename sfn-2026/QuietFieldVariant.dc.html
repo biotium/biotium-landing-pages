@@ -547,7 +547,7 @@
     .bt-hero-pin { display: none; }
     .bt-hero-badge-text { font-size: var(--bt-fs-base); }
     /* Booth cutout: anchored to the bottom-right of the hero; its bottom runs off the edge (the zone clips it) */
-    .bt-hero-overlay { position: absolute; bottom: 0; right: max(-140px, calc((100% - 1160px) / 2 - 240px)); width: min(58%, 860px); z-index: 1; line-height: 0; pointer-events: none; }
+    .bt-hero-overlay { position: absolute; bottom: 0; right: max(-140px, calc((100% - 1160px) / 2 - 240px)); width: min(54%, 760px); z-index: 1; line-height: 0; pointer-events: none; }
     /* The image (not its wrapper, which the hero entrance animates) is pushed down so the bottom of the booth sits below the hero edge */
     .bt-hero-overlay img { width: 100%; height: auto; display: block; transform: translateY(15%); }
     /* Photo hero: a narrower text column so the copy clears the cutout */
@@ -601,6 +601,11 @@
     .bt-footer-note { flex: 1 1 100%; }
     /* Photo hero background: blurred further so it reads as atmosphere behind the cells and booth (scaled so the blur has no soft edges) */
     .bt-hero-zone--photo .bt-hero-photo { filter: blur(18px); transform: scale(1.08); }
+    /* Fluid display size: the hero headline scales with the window on desktop, 56px at 1240px and up, easing to about 46px
+       at 960px, so it holds the same line count instead of jumping a line on narrower laptop windows. Phones keep 40px. */
+    @media (min-width: 901px) { .bt-body-scope { --bt-fs-h1: clamp(44px, calc(3.6vw + 12px), 56px); } }
+    /* Narrow desktop windows: a little more room in the photo hero's text column so the button and floor-plan link share a row */
+    @media (min-width: 901px) and (max-width: 1239px) { .bt-hero-zone--photo .bt-hero-copy { max-width: 480px; } .bt-hero-zone--photo .bt-hero-sub { max-width: 460px; } }
   </style>
 </helmet>
 <div class="bt-body-scope">
