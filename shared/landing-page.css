@@ -594,3 +594,8 @@
     @media (min-width: 901px) { .bt-body-scope { --bt-fs-h1: clamp(44px, calc(3.6vw + 12px), 56px); } }
     /* Narrow desktop windows: a little more room in the photo hero's text column so the button and floor-plan link share a row */
     @media (min-width: 901px) and (max-width: 1239px) { .bt-hero-zone--photo .bt-hero-copy { max-width: 480px; } .bt-hero-zone--photo .bt-hero-sub { max-width: 460px; } }
+    /* Phones: the chip row fades out at both edges (the width of the side padding), so chips scrolling off read as
+       "more this way" instead of being cut hard; at rest the first chip sits just inside the fade */
+    @media (max-width: 900px) {
+      .bt-bar-inner .bt-nav { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); }
+    }
