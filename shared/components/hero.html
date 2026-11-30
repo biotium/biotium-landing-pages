@@ -1,9 +1,13 @@
 {% import '_icons.html' as i %}
 {% set photo = hero.visual == 'photo' %}
 <!-- Hero zone: the hero visual (photo or neuron field) behind the hero copy -->
-<div class="bt-hero-zone{% if photo %} bt-hero-zone--photo{% endif %}">
+<div class="bt-hero-zone{% if photo %} bt-hero-zone--photo{% endif %}"{% if hero.cells %} id="hero-zone" data-hero-visual="combo"{% endif %}>
 {% if photo %}
   <img class="bt-hero-photo" src="{{ hero.background }}" alt="">
+{% if hero.cells %}
+  <canvas class="bt-hero-cells" id="hero-cells" aria-hidden="true"></canvas>
+  <canvas class="bt-hero-cells bt-hero-cells--fg" id="hero-cells-fg" aria-hidden="true"></canvas>
+{% endif %}
   <div class="bt-hero-shade"></div>
 {% else %}
   <canvas id="hero-network"></canvas>
@@ -30,6 +34,11 @@
           {{ hero.cta.label }}
           {{ i.go(hero.cta.href) }}
         </a>
+{% if hero.secondary %}
+        <a href="{{ hero.secondary.href }}"{{ i.target(hero.secondary.href) }} class="bt-link-arrow">
+          <span class="bt-ul">{{ hero.secondary.label }}</span>
+        </a>
+{% endif %}
       </div>
     </div>
   </div>

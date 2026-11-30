@@ -15,6 +15,9 @@
       </div>
     </div>
     <div class="bt-footer-bottom">
+{% if footer.note %}
+      <span class="bt-footer-legal bt-footer-note">{{ footer.note }}</span>
+{% endif %}
       <span class="bt-footer-legal">&copy;2026 Biotium, Inc. All rights reserved.</span>
       <a href="https://biotium.com/privacy-policy" target="_blank" rel="noopener" class="bt-footer-legal bt-footer-legal-link">Privacy Policy</a>
     </div>

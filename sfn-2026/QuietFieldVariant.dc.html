@@ -570,6 +570,35 @@
     .bt-res-card:hover .bt-btn-outline { background: #0062be; border-color: #0062be; color: #ffffff; }
     /* On the tint band, links use the dark brand blue: #0070d9 is 4.3:1 there, under AA for small text */
     .bt-section--tint .bt-note a, .bt-section--tint .bt-a { color: var(--bt-blue-dark); }
+
+    /* ===== From the Cowork pass: event co-brand, hero secondary link, hero cells ===== */
+    /* Event co-brand in the top header (event.logo): divider, then the meeting logo; the header gap is 24px, so the
+       negative margin leaves 20px each side of the divider */
+    .bt-cobrand { display: inline-flex; align-items: center; align-self: center; gap: var(--bt-s-5); margin-right: auto; margin-left: calc(var(--bt-s-5) - var(--bt-s-6)); line-height: 0; -webkit-user-select: none; user-select: none; }
+    .bt-cobrand-x { width: 1px; height: 32px; background: var(--bt-line-strong); }
+    .bt-cobrand img { height: 40px; width: auto; display: block; border-radius: var(--bt-r-sm); }
+    @media (max-width: 900px) {
+      .bt-cobrand img { height: 30px; } .bt-cobrand-x { height: 24px; } .bt-cobrand { gap: var(--bt-s-3); margin-left: calc(var(--bt-s-3) - var(--bt-s-6)); }
+      /* with the event logo in the top header, phones drop the booth pill there (the quick nav still has it) */
+      #top-header:has(.bt-cobrand) .bt-booth-pill--top { display: none; }
+    }
+    /* Hero secondary link (hero.secondary) on the dark photo: white so it passes contrast */
+    .bt-hero-zone--photo .bt-hero-actions .bt-link-arrow, .bt-hero-zone--photo .bt-hero-actions .bt-link-arrow:hover { color: #ffffff; }
+    .bt-hero-actions .bt-link-arrow, .bt-hero-actions .bt-btn-primary { -webkit-user-select: none; user-select: none; }
+    /* Booth photo: skin tones pulled back a touch so the team doesn't read orange */
+    .bt-hero-overlay img { filter: saturate(0.8); }
+    /* Hero cells (hero.cells + the page's hero-cells.js): stainable cells float behind the booth; a faint layer of larger
+       blobs drifts in front of it; the copy stays above both */
+    .bt-hero-cells { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+    .bt-hero-zone[data-hero-visual="combo"] .bt-hero-cells { display: block; z-index: 1; }
+    .bt-hero-zone[data-hero-visual="combo"] .bt-hero-cells--fg { z-index: 2; }
+    .bt-hero-zone[data-hero-visual="combo"] .bt-hero > .bt-wrap { z-index: 3; }
+    /* Dragging cells across the hero copy never selects text */
+    .bt-hero-copy .bt-h1, .bt-hero-copy .bt-hero-sub, .bt-hero-copy .bt-hero-badge { -webkit-user-select: none; user-select: none; }
+    .bt-hero-zone.is-over-cell { cursor: grab; }
+    .bt-hero-zone.is-dragging, .bt-hero-zone.is-dragging * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+    /* Footer fine print (footer.note), on its own line above the copyright */
+    .bt-footer-note { flex: 1 1 100%; }
   </style>
 </helmet>
 <div class="bt-body-scope">
@@ -713,10 +742,10 @@
           <img src="portfolio-neuronal-markers.webp" alt="">
         </div>
         <div class="bt-cat-body">
-          <div class="bt-card-title">Neuronal &amp; Structural Markers<span class="bt-choice-badge" tabindex="0" role="link" aria-label="About Biotium Choice" data-href="https://biotium.com/technology/primary-secondary-antibody-conjugates/primary-antibody-conjugates/#biotiumchoice">
+          <div class="bt-card-title">Neuronal &amp; Structural <span style="white-space:nowrap">Markers<span class="bt-choice-badge" tabindex="0" role="link" aria-label="About Biotium Choice" data-href="https://biotium.com/technology/primary-secondary-antibody-conjugates/primary-antibody-conjugates/#biotiumchoice">
             <img src="../shared/biotium-choice-icon.svg" alt="Biotium Choice">
             <span class="bt-choice-tip">Biotium Choice&trade;: validated &amp; optimized</span>
-          </span></div>
+          </span></span></div>
           <p class="bt-card-desc">GFAP, NeuN, Neurofilament-H, &beta;3-Tubulin: validated conjugates for neurons, glia and the cytoskeleton.</p>
         </div>
         <svg class="bt-card-go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>

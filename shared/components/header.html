@@ -5,6 +5,9 @@
     <a id="header-logo" href="https://biotium.com" aria-label="Biotium home">
       {% include '_logo-header.svg' %}
     </a>
+{% if event.logo %}
+    <a class="bt-cobrand" href="{{ event.logo.href }}" target="_blank" rel="noopener" aria-label="{{ event.logo.label }}"><span class="bt-cobrand-x" aria-hidden="true"></span><img src="{{ event.logo.src }}" alt="{{ event.logo.alt }}"></a>
+{% endif %}
     <span class="bt-tagline-top">Glowing Products for Science&trade;</span>
     <a class="bt-booth-pill bt-booth-pill--top" href="{{ event.floor_plan }}" target="_blank" rel="noopener" aria-label="Booth {{ event.booth }}, open the {{ event.short_name }} floor plan">
       {{ i.pin('currentColor') }}
