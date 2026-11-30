@@ -626,6 +626,18 @@
       .bt-choice-tip { left: auto; right: -8px; transform: none; max-width: 180px; }
       .bt-choice-tip::after { left: auto; right: 12px; transform: none; }
     }
+    @media (max-width: 560px) {
+      /* Product cards: thumbnail top-aligned with the title so it stays tied to it in multi-line cards */
+      .bt-cat-card { align-items: flex-start; }
+    }
+    /* Touch screens: a tap leaves :hover stuck on, so undo the card hover look there (the press still navigates) */
+    @media (hover: none) {
+      .bt-card:hover { border-color: var(--bt-line) !important; box-shadow: none; }
+      .bt-card:hover .bt-card-title { color: var(--bt-ink); }
+      .bt-card:hover .bt-icon-box { background: var(--bt-blue-a08); }
+      .bt-card:hover .bt-card-go { transform: none; }
+      .bt-res-card:hover .bt-btn-outline { background: #ffffff; border-color: rgba(8,126,236,0.55); color: #0070d9; }
+    }
   </style>
 </helmet>
 <div class="bt-body-scope">
