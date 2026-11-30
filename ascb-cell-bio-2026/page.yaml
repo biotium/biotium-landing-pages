@@ -29,7 +29,7 @@ hero:
   background: hero-bg.jpg
   eyebrow: ASCB | EMBO Cell Bio 2026 &middot; Dec 12&ndash;15
   title: Bring us your toughest staining problem.
-  subtitle: Talk membranes, cytoskeleton and multiplexing with our PhD scientists, and find the right stains for your experiment.
+  subtitle: Talk membranes, cytoskeleton and multiplexing with our team (PhDs included) and find the right stains for your experiment.
   cta: {label: See what&rsquo;s at Booth 1216, href: "#cytoliner"}
   secondary: {label: Find us on the floor plan, href: "https://events.jspargo.com/CellBio26/Public/EventMap.aspx?shavailable=1&amp;EventId=893&amp;MapItBoothID=1108038&amp;MapItBooth=1216&amp;MapID=1196"}
   cells: true              # stainable cells behind the booth photo (hero-cells.js)
@@ -130,7 +130,7 @@ sections:
   - type: say-hi
     title: Come say hi. Bring your questions.
     lead: Walk up any time. Talk to our team, PhD scientists included, and play a quick game for a chance to win prizes, maybe even a T-shirt. We want to hear what challenges you&rsquo;re running into in your research, whether we already have a solution or need to build one.
-    note: Real scientists. Real answers. No sales pitch.
+    note: Real answers. No sales pitch.
 
   - type: ask-form
     kicker: Ask a scientist
