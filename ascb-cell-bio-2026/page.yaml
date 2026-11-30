@@ -83,7 +83,7 @@ sections:
         text: Nuclear, mitochondria, lysosome, and lipid droplet stains for live and fixed cells, built for easy multiplexing.
         image: cat-cellular-stains.jpg
         href: https://biotium.com/technology/cellular-stains/
-      - title: Biotium Choice&trade; Antibodies &amp; MiniMabs&trade;
+      - title: Biotium Choice Antibodies &amp; MiniMabs&trade;
         biotium_choice: true
         text: Carefully curated, in-house validated primary antibodies, plus compact single-domain MiniMabs&trade;.
         image: cat-primary-antibodies.jpg

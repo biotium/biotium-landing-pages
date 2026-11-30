@@ -5,7 +5,7 @@ Biotium event landing pages. Manny Criado (mcriado@biotium.com) owns and maintai
 ## Writing rules
 
 - Never use em dashes in any copy: page text, commit messages, READMEs, comments or chat replies. Use commas, periods, colons or parentheses instead.
-- Keep trademark symbols on product names (MiniMab™, TyraMax™, CytoLiner™, Biotium Choice™).
+- Keep trademark symbols on product names (MiniMab™, TyraMax™, CytoLiner™). Biotium Choice takes no ™.
 
 ## How pages are built
 

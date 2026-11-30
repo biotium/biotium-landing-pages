@@ -19,7 +19,7 @@
         <div class="bt-cat-body">
           <div class="bt-card-title">{% if card.biotium_choice %}{% set w = card.title.rsplit(' ', 1) %}{{ w[0] if w|length > 1 }} <span style="white-space:nowrap">{{ w[-1] }}<span class="bt-choice-badge" tabindex="0" role="link" aria-label="About Biotium Choice" data-href="https://biotium.com/technology/primary-secondary-antibody-conjugates/primary-antibody-conjugates/#biotiumchoice">
             <img src="{{ shared_path }}/biotium-choice-icon.svg" alt="Biotium Choice">
-            <span class="bt-choice-tip">Biotium Choice&trade;: validated &amp; optimized</span>
+            <span class="bt-choice-tip">Biotium Choice: validated &amp; optimized</span>
           </span></span>{% else %}{{ card.title }}{% endif %}</div>
           <p class="bt-card-desc">{{ card.text }}</p>
         </div>
