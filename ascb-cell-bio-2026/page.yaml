@@ -46,7 +46,7 @@ feature:
     - Available in 6 colors from blue to near-IR
   link: {label: Explore CytoLiner&trade;, href: "https://biotium.com/product/cytoliner-fixed-cell-membrane-stains/"}
   # Secondary CTA: the live free-sample offer (terms from biotium.com/free-sample)
-  offer: {label: Claim a free sample*, href: "https://biotium.com/free-sample/"}   # *Terms apply. in the footer
+  offer: {label: Claim a free sample*, href: "https://biotium.com/free-sample/", note: U.S. only. Terms apply.}   # full terms in footer.note
   media:
     type: swatches         # hover a color to swap the image; em = emission max (nm)
     # Marketing page: each chip is a key to a false-color micrograph, so its colors are sampled from
@@ -142,7 +142,7 @@ sections:
     # No hubspot_form yet: submissions open a pre-filled email to techsupport@biotium.com
 
 footer:
-  note: "*Terms apply."
+  note: "*Free sample: one per customer. Ships to U.S. commercial addresses only. Requesting a sample subscribes you to Biotium news. Full terms at biotium.com/free-sample."
   links:
     - {href: "https://biotium.com/products/", label: Full product catalog}
     - {href: "https://biotium.com/about-us/news/", label: Other Biotium events}
