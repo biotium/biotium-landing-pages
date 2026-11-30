@@ -587,3 +587,5 @@
     .bt-hero-zone.is-dragging, .bt-hero-zone.is-dragging * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
     /* Footer fine print (footer.note), on its own line above the copyright */
     .bt-footer-note { flex: 1 1 100%; }
+    /* Photo hero background: blurred further so it reads as atmosphere behind the cells and booth (scaled so the blur has no soft edges) */
+    .bt-hero-zone--photo .bt-hero-photo { filter: blur(18px); transform: scale(1.08); }
