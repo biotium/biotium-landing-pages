@@ -581,8 +581,11 @@
     .bt-cobrand img { height: 40px; width: auto; display: block; border-radius: var(--bt-r-sm); }
     @media (max-width: 900px) {
       .bt-cobrand img { height: 30px; } .bt-cobrand-x { height: 24px; } .bt-cobrand { gap: var(--bt-s-3); margin-left: calc(var(--bt-s-3) - var(--bt-s-6)); }
-      /* with the event logo in the top header, phones drop the booth pill there (the quick nav still has it) */
-      #top-header:has(.bt-cobrand) .bt-booth-pill--top { display: none; }
+      /* With the event logo in the top header, phones show a compact booth button top right (pin + number): the
+         floor plan stays one tap away on the show floor. Its tap area is 44px tall without growing the header. */
+      #top-header:has(.bt-cobrand) .bt-booth-word { display: none; }
+      #top-header:has(.bt-cobrand) .bt-booth-pill--top { padding: 6px 12px; position: relative; }
+      #top-header:has(.bt-cobrand) .bt-booth-pill--top::before { content: ""; position: absolute; inset: -6px -4px; }
     }
     /* Hero secondary link (hero.secondary) on the dark photo: white so it passes contrast */
     .bt-hero-zone--photo .bt-hero-actions .bt-link-arrow, .bt-hero-zone--photo .bt-hero-actions .bt-link-arrow:hover { color: #ffffff; }
@@ -673,7 +676,7 @@
     <span class="bt-tagline-top">Glowing Products for Science&trade;</span>
     <a class="bt-booth-pill bt-booth-pill--top" href="https://s19.a2zinc.net/clients/SfN/sfn26/Public/EventMap.aspx?EventId=5&amp;MapItBoothID=111687&amp;MapItBooth=1106&amp;MapID=12" target="_blank" rel="noopener" aria-label="Booth 1106, open the SfN 2026 floor plan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 5.53 10.19 6.39 10.93a.94.94 0 0 0 1.22 0C13.47 19.19 19 14.25 19 9c0-3.87-3.13-7-7-7Z" fill="currentColor"/><circle cx="12" cy="9" r="2.7" fill="#ffffff"/></svg>
-      <span>Booth 1106</span>
+      <span><span class="bt-booth-word">Booth </span>1106</span>
     </a>
   </div>
 </div>
