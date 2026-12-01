@@ -668,6 +668,10 @@ label: Biotium – ASCB Cell Bio 2026 Landing Page
     @media print {
       .reveal, .hero-in, .bt-face-in { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+    /* Hero button + secondary link: where they stack (below 1240px), the link centers under the button */
+    @media (max-width: 1239px) {
+      .bt-hero-actions { display: inline-grid; justify-items: center; row-gap: var(--bt-s-4); }
+    }
     </style>
 </head>
 <body class="bt-body {{ body_classes }}">
