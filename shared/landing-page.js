@@ -6,6 +6,8 @@
   var reduced = false;
   try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (reduced) root.classList.add('reduced-motion');
+  /* Animations are on: from here the CSS may hide content until it is revealed (without this class nothing is hidden) */
+  if (!reduced && 'IntersectionObserver' in window) root.classList.add('bt-rv-on');
 
   var progress = document.getElementById('scroll-progress');
   var header = document.getElementById('site-header');
@@ -82,16 +84,31 @@
   if (reduced || !('IntersectionObserver' in window)) {
     for (var j = 0; j < revealEls.length; j++) { revealEls[j].classList.add('is-visible'); revealEls[j].classList.add('is-settled'); }
   } else {
+    /* Stagger only what arrives together: elements that come into view in the same batch get 0, 60, 120ms...
+       (capped), so on phones, where cards scroll in one at a time, each one shows without waiting its turn */
+    function show(el, delay) {
+      el.style.transitionDelay = delay + 'ms';
+      el.classList.add('is-visible');
+      io.unobserve(el);
+      settle(el);
+    }
     var io = new IntersectionObserver(function (entries) {
+      var n = 0;
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-          settle(entry.target);
-        }
+        if (entry.isIntersecting) show(entry.target, Math.min(n++ * 60, 240));
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     for (var k = 0; k < revealEls.length; k++) io.observe(revealEls[k]);
+    /* Section links: reveal the destination right away, so it isn't blank when the jump lands */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      var els = target.matches('.reveal') ? [target] : [];
+      els = els.concat([].slice.call(target.querySelectorAll('.reveal:not(.is-visible)')));
+      els.forEach(function (el, i) { if (!el.classList.contains('is-visible')) show(el, Math.min(i * 60, 240)); });
+    });
   }
 
   /* Hero network — ambient neuron field, quiet on the left (behind the copy),

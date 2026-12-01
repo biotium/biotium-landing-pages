@@ -135,7 +135,7 @@
     .bt-face-in {
       width: 100%; height: 100%; border-radius: var(--bt-r-round); overflow: hidden; background: var(--bg); color: var(--fg);
       border: 3px solid #ffffff; box-shadow: 0 8px 22px rgba(17,17,17,0.12);
-      opacity: 0; transform: scale(0.6) translateY(14px);
+      transform: none;
       transition: opacity 0.6s ease var(--d), transform 0.75s cubic-bezier(.2,1.4,.4,1) var(--d);
     }
     .bt-team-float.is-in .bt-face-in { opacity: 1; transform: none; }
@@ -318,11 +318,13 @@
     }
 
     /* Hero entrance (staggered on load, not scroll-gated) */
-    .hero-in { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(.16,.8,.24,1), transform 0.7s cubic-bezier(.16,.8,.24,1); }
+    /* Hidden starting states apply only once the script has switched animations on (html.bt-rv-on), so if the
+       script never runs or fails, every section and the hero stay visible */
+    .bt-rv-on .hero-in { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(.16,.8,.24,1), transform 0.7s cubic-bezier(.16,.8,.24,1); }
     .hero-in.is-visible { opacity: 1; transform: none; }
 
     /* Scroll-reveal */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(.16,.8,.24,1), transform 0.7s cubic-bezier(.16,.8,.24,1); }
+    .bt-rv-on .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(.16,.8,.24,1), transform 0.7s cubic-bezier(.16,.8,.24,1); }
     .reveal.is-visible { opacity: 1; transform: none; }
     /* Card hover. Each card is one link: the border turns blue with a soft shadow (this is clickable)
        and the arrow nudges forward (where it goes). The card itself never moves, so the area under
@@ -638,4 +640,16 @@
       .bt-body-scope { --bt-header-h: 54px; }
       .bt-booth-pill, #top-header:has(.bt-cobrand) .bt-booth-pill--top { font-size: var(--bt-pill-fs); padding: var(--bt-pill-pad); }
       .bt-nav a, .bt-bar-inner .bt-nav a { font-size: var(--bt-pill-fs); padding: var(--bt-pill-pad); }
+    }
+    /* Team faces start hidden only when the script is running (it pops them in on scroll) */
+    .bt-rv-on .bt-team-float .bt-face-in { opacity: 0; transform: scale(0.6) translateY(14px); }
+    .bt-rv-on .bt-team-float.is-in .bt-face-in { opacity: 1; transform: none; }
+    /* Phones: a shorter, quicker reveal suits thumb scrolling */
+    @media (max-width: 900px) {
+      .bt-rv-on .reveal { transform: translateY(16px); transition-duration: 0.5s; }
+      .bt-rv-on .reveal.is-visible { transform: none; }
+    }
+    /* Print shows everything, scrolled past or not */
+    @media print {
+      .reveal, .hero-in, .bt-face-in { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
