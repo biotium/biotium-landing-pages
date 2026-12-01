@@ -69,8 +69,8 @@ sections:
     # Ordered by relevance to Cell Bio (cultured-cell imaging first, tissue last).
     # Each card uses the hero image of the biotium.com page it links to
     cards:
-      - title: Membrane Stains
-        text: Lipophilic dyes and CytoLiner&trade; conjugates that label the plasma membrane, live or fixed.
+      - title: Cell Surface Stains
+        text: Options for every workflow, from live cell imaging to fixed cell surface staining.
         image: cat-membrane-stains.jpg
         href: https://biotium.com/technology/cellular-stains/cell-surface-stains/
       # Cytoskeleton is core Cell Bio programming (actin dynamics, organelles and the cytoskeleton, motility and mechanics).
