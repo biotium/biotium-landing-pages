@@ -48,6 +48,16 @@ Pages are self-contained HTML: inline CSS and JS, Mulish from Google Fonts, Biot
 
 It authenticates with the repository secret `HUBSPOT_PERSONAL_ACCESS_KEY` (portal 39765345, Design Manager scope) and refuses to deploy pages that don't match a fresh build. It can also be run by hand from the Actions tab. Edits made directly in Design Manager get overwritten on the next deploy, so make changes here. Pasting the file by hand still works as a fallback.
 
+### Pushing straight to `main` (standing permission from Manny)
+
+Claude may push **content changes** directly to `main`, without a pull request, which takes them live on HubSpot:
+
+- Content means copy, dates, booth numbers, links, images, swatch values and other entries in an event's `page.yaml`, plus the generated files the build writes from them.
+- Before pushing, run `python3 tools/build-pages.py` and `python3 tools/build-pages.py --check`, and push only if the check passes.
+- After pushing, follow the **Deploy to HubSpot** run and report the result (green, or the failing step) with the changed page's link.
+
+Everything else still goes through a pull request for Manny to merge: changes to `shared/` components or CSS, layout or structure, the build tools, the workflow, a new event, or anything touching more than one event's page at once. If unsure which side a change falls on, open a PR.
+
 ## Button standard
 
 Every Biotium landing page uses these two buttons. Copy them as is; don't add gradients, glass blur, glows or shadows, or hover movement. Both pass WCAG 2.2 AA: white on `#0084FF` is 3.7:1, which only passes as large text, so the primary label is 19px bold.
