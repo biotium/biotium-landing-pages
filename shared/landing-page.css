@@ -15,7 +15,7 @@
       --bt-blue: #0084FF; --bt-blue-dark: #0062be; --bt-link: #0070d9; --bt-tint: #E9F3FF;
       --bt-blue-a08: rgba(0,132,255,0.08); --bt-blue-a12: rgba(0,132,255,0.12); --bt-blue-a14: rgba(0,132,255,0.14); --bt-blue-a16: rgba(0,132,255,0.16);
       /* Neutrals, darkest to lightest */
-      --bt-ink: #2d2d2d;          /* headings, labels, emphasis */
+      --bt-ink: #232323;          /* headings, labels, emphasis (fg1 / Dark Surface, OPS037) */
       --bt-text-strong: #444444;  /* hero sub, taglines */
       --bt-text: #555555;         /* body copy */
       --bt-muted: #6b6b6b;        /* notes, fine print, meta: 5.3:1 on white, 5.0:1 on grey (AA) */
@@ -25,7 +25,7 @@
       --bt-line: #EEEEEE;         /* card borders */
       --bt-alt: #F7F7F7;          /* grey sections and panels */
       /* Dark surfaces: footer, tooltip */
-      --bt-dark: #232323; --bt-dark-line: #565656; --bt-on-dark: #CFCFCF; --bt-on-dark-muted: #A0A0A0;
+      --bt-dark: #232323; --bt-dark-line: #666666; --bt-on-dark: #E0E0E0; --bt-on-dark-muted: #A0A0A0; /* OPS037: on-dark-border, on-dark-body, Gray25 50% */
       /* Type */
       --bt-fs-2xs: 12px; --bt-fs-xs: 13px; --bt-fs-sm: 14px; --bt-fs-base: 15px; --bt-fs-md: 16px; --bt-fs-lg: 17px; --bt-fs-xl: 20px;
       --bt-fs-h2: 30px; --bt-fs-h2-lg: 34px; --bt-fs-h1: 56px;
