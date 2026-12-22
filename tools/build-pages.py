@@ -12,7 +12,7 @@ Usage:
 
 Needs: pip install jinja2==3.1.4 pyyaml
 """
-import glob, os, subprocess, sys
+import glob, os, re, subprocess, sys
 import jinja2, yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +23,21 @@ env = jinja2.Environment(
     loader=jinja2.FileSystemLoader(os.path.join(SHARED, 'components')),
     trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True, autoescape=False,
 )
+
+# Analytics helpers (see shared/components/_track.html). Labels are fixed slugs built from page.yaml,
+# never live page text, so nothing personal or arbitrary reaches GA4.
+def slug(text):
+    text = re.sub(r'&#?\w+;', ' ', str(text))
+    return re.sub(r'[^a-z0-9]+', '_', text.lower()).strip('_')[:60]
+
+# Links GA4 Enhanced Measurement already reports as file_download (its default extension list).
+# These get no custom event, so one click never sends two.
+DOWNLOAD = re.compile(r'\.(pdf|xlsx?|docx?|txt|rtf|csv|exe|key|pp[st]x?|7z|pkg|rar|gz|zip|avi|mov|mp4|mpe?g|wmv|midi?|mp3|wav|wma)$', re.I)
+def is_download(href):
+    return bool(DOWNLOAD.search(str(href).split('#')[0].split('?')[0]))
+
+env.filters['slug'] = slug
+env.tests['download'] = is_download
 
 
 def read(path):
@@ -68,6 +83,7 @@ def render(event_dir):
         scripts.append('<!-- ' + name + ' -->\n<script>\n' + read(os.path.join(event_dir, name)) + '</script>')
     html = env.get_template('page.html').render(
         source=os.path.relpath(os.path.join(event_dir, 'page.yaml'), ROOT),
+        page_id=os.path.basename(os.path.normpath(event_dir)),
         shared_css=read(os.path.join(SHARED, 'landing-page.css')).rstrip('\n'),
         shared_js='/* shared/landing-page.js */\n' + read(os.path.join(SHARED, 'landing-page.js')),
         shared_path=os.path.relpath(SHARED, out_dir),

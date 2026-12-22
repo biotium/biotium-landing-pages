@@ -134,7 +134,7 @@ sections:
 
 footer:
   links:
-    - {href: "https://biotium.com/technology/cellular-stains/neuronal-probes/", label: Full neuroscience portfolio}
+    - {href: "https://biotium.com/technology/cellular-stains/neuronal-probes/", label: Full neuroscience portfolio, track: {type: product_click}}
     - {href: "https://biotium.com/about-us/news/", label: Other Biotium events}
     - {href: "https://biotium.com/distributors/", label: Contact a distributor}
 

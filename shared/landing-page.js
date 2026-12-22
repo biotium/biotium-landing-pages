@@ -301,3 +301,57 @@
     })(swatches[j]);
   }
 })();
+
+/* GA4 click tracking: one custom event, landing_page_action, for the actions GA4's automatic
+   (Enhanced Measurement) events miss. PDFs and outbound links are left to GA4 itself.
+   - Reuses the Google Tag Manager container HubSpot already loads (window.dataLayer). It adds no tag.
+   - Mirrors the consent rule HubSpot's GTM loader uses: nothing is pushed until the cookie banner
+     grants analytics, and pushing stops again when consent is withdrawn or the visitor opts out.
+     Clicks before consent are dropped, not queued, so nothing is replayed later.
+   - Sends only fixed values: allowlisted types and placements and slug labels written at build time.
+     No page text, form contents or URLs.
+   - Never calls preventDefault and never waits, so links, downloads, mailto and forms behave as before.
+   Mark an element with data-track, data-track-label and data-track-placement (shared/components/_track.html),
+   or call window.btTrack(type, label, placement) from a script. */
+(function () {
+  if (window.btTrack) return;  // already set up: one set of listeners per page
+  var TYPES = { product_click: 1, sample_request_click: 1, scientist_contact_click: 1, resource_click: 1 };
+  var PLACEMENTS = { hero: 1, product_grid: 1, resources: 1, footer: 1 };
+  var SLUG = /^[a-z0-9_]{1,60}$/;
+  var me = document.currentScript || document.querySelector('script[data-landing-page]');
+  var page = me ? me.getAttribute('data-landing-page') || '' : '';
+  var granted = false;
+
+  try {
+    var hsp = window._hsp = window._hsp || [];
+    hsp.push(['addPrivacyConsentListener', function (consent) {
+      granted = !!(consent && (consent.allowed || (consent.categories && consent.categories.analytics)));
+    }]);
+  } catch (e) {}
+
+  function send(type, label, placement) {
+    try {
+      if (!granted || /(?:^|;\s*)__hs_opt_out=yes/.test(document.cookie)) return false;
+      if (!TYPES[type] || !PLACEMENTS[placement] || !SLUG.test(label || '') || !/^[a-z0-9-]{1,60}$/.test(page)) return false;
+      var dl = window.dataLayer;  // created by HubSpot's GTM integration; if it is missing, analytics is off here
+      if (!dl || typeof dl.push !== 'function') return false;
+      dl.push({ event: 'landing_page_action', landing_page: page, action_type: type, action_label: label, placement: placement });
+      return true;
+    } catch (e) { return false; }
+  }
+  window.btTrack = send;
+
+  function track(e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+    if (el) send(el.getAttribute('data-track'), el.getAttribute('data-track-label'), el.getAttribute('data-track-placement'));
+  }
+  // Capture phase, so handlers that stop propagation (the Biotium Choice badge) can't hide a click
+  document.addEventListener('click', track, true);
+  // Middle-click opens the link in a new tab without a click event
+  document.addEventListener('auxclick', function (e) { if (e.button === 1) track(e); }, true);
+  // Elements that act as links without being one (role="link") open on a key press, not a click
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'link' && t.hasAttribute('data-track')) track(e);
+  }, true);
+})();

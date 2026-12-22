@@ -1,0 +1,10 @@
+{#- GA4 click tracking attributes, read by the landing_page_action helper in shared/landing-page.js.
+    type: product_click, sample_request_click, scientist_contact_click or resource_click
+    placement: hero, product_grid, resources or footer
+    label: a fixed lowercase slug (letters, digits, underscores), never live page text.
+    A link's page.yaml entry can override the defaults with track: {type: ..., label: ...}.
+    Links GA4 already reports on its own (PDF downloads, outbound links) get no attributes. -#}
+{% macro attrs(type, label, placement, link=None) -%}
+{% set t = (link.track if link and link.track else {}) %}
+ data-track="{{ t.type or type }}" data-track-label="{{ (t.label or label)|slug }}" data-track-placement="{{ t.placement or placement }}"
+{%- endmacro %}

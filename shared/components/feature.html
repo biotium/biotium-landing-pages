@@ -1,4 +1,5 @@
 {% import '_icons.html' as i %}
+{% import '_track.html' as track %}
 {#- Featured product: its own grey band right under the quick nav -#}
 {% set f = feature %}
 <!-- Featured product -->
@@ -21,10 +22,10 @@
 {% if f.offer %}
       <!-- Optional offer: an outline button beside the learn-more link, with optional fine print centered under the button -->
       <div class="bt-feature-actions">
-        <a href="{{ f.offer.href }}"{{ i.target(f.offer.href) }} class="bt-btn-outline">
+        <a href="{{ f.offer.href }}"{{ i.target(f.offer.href) }} class="bt-btn-outline"{{ track.attrs('product_click', f.id ~ '_offer', 'hero', f.offer) }}>
           {{ f.offer.label }}
         </a>
-        <a href="{{ f.link.href }}"{{ i.target(f.link.href) }} class="bt-link-arrow">
+        <a href="{{ f.link.href }}"{{ i.target(f.link.href) }} class="bt-link-arrow"{{ track.attrs('product_click', f.id ~ '_learn_more', 'hero', f.link) }}>
           <span class="bt-ul">{{ f.link.label }}</span>
         </a>
 {% if f.offer.note %}
@@ -32,7 +33,7 @@
 {% endif %}
       </div>
 {% else %}
-      <a href="{{ f.link.href }}"{{ i.target(f.link.href) }} class="bt-link-arrow">
+      <a href="{{ f.link.href }}"{{ i.target(f.link.href) }} class="bt-link-arrow"{{ track.attrs('product_click', f.id ~ '_learn_more', 'hero', f.link) }}>
         <span class="bt-ul">{{ f.link.label }}</span>
         {{ i.arrow(14) }}
       </a>

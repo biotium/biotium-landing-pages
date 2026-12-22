@@ -58,6 +58,14 @@ Claude may push **content changes** directly to `main`, without a pull request, 
 
 Everything else still goes through a pull request for Manny to merge: changes to `shared/` components or CSS, layout or structure, the build tools, the workflow, a new event, or anything touching more than one event's page at once. If unsure which side a change falls on, open a PR.
 
+## Analytics (GA4 click tracking)
+
+- HubSpot loads Google Tag Manager (`GTM-5TDJBX5`) through `{{ standard_header_includes }}`, with Consent Mode v2 defaulting to denied; GTM loads only after the HubSpot cookie banner grants analytics. GA4 is configured inside that container. Never add a second Google tag to these pages.
+- GA4 Enhanced Measurement covers PDF downloads (`file_download`) and outbound links (`click`). Don't add custom events for those.
+- Everything else worth counting sends one custom event, `landing_page_action`, pushed to GTM's `dataLayer` by the helper at the end of `shared/landing-page.js`. Parameters: `landing_page` (event folder name), `action_type` (`product_click`, `sample_request_click`, `scientist_contact_click`, `resource_click`), `action_label` (fixed slug), `placement` (`hero`, `product_grid`, `resources`, `footer`). Anything outside those lists is dropped.
+- Mark a link with `{{ track.attrs(type, label, placement) }}` from `shared/components/_track.html`; a link's `page.yaml` entry can override with `track: {type: ..., label: ...}` (footer links are tracked only when they have `track:`). From a script, call `window.btTrack(type, label, placement)`.
+- The helper sends nothing before analytics consent, stops on withdrawal or opt-out, never replays earlier clicks, never sends page text, form contents or URLs, and never delays navigation.
+
 ## Button standard
 
 Every Biotium landing page uses these two buttons. Copy them as is; don't add gradients, glass blur, glows or shadows, or hover movement. Both pass WCAG 2.2 AA: white on `#0084FF` is 3.7:1, which only passes as large text, so the primary label is 19px bold.

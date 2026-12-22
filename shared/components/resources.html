@@ -1,4 +1,5 @@
 {% import '_icons.html' as i %}
+{% import '_track.html' as track %}
 <!-- Resources: downloadable PDF cards -->
 <div id="{{ section.id or 'resources' }}" class="bt-section bt-section--alt">
   <div class="bt-wrap">
@@ -9,7 +10,7 @@
     <div class="bt-res-row">
 {% for card in section.cards %}
 
-      <a href="{{ card.href }}" target="_blank" rel="noopener" class="reveal bt-card bt-surface bt-res-card" style="transition-delay:{{ loop.index0 * 80 }}ms;">
+      <a href="{{ card.href }}" target="_blank" rel="noopener" class="reveal bt-card bt-surface bt-res-card"{% if card.href is not download %}{{ track.attrs('resource_click', card.title, 'resources', card) }}{% endif %} style="transition-delay:{{ loop.index0 * 80 }}ms;">
 {% if card.preview %}
         <img class="bt-res-peek" src="{{ card.preview }}" alt="" loading="lazy" decoding="async" width="64" height="83">
 {% endif %}

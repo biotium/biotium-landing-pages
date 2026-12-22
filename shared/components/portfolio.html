@@ -1,3 +1,4 @@
+{% import '_track.html' as track %}
 {% import '_icons.html' as i %}
 <!-- Portfolio: product category link cards -->
 <div id="{{ section.id or 'portfolio' }}" class="bt-section{% if section.joined %} bt-section--join-next{% endif %}">
@@ -12,12 +13,12 @@
     <div class="bt-cat-grid">
 {% for card in section.cards %}
 
-      <a href="{{ card.href }}" target="_blank" rel="noopener" class="reveal bt-card bt-surface bt-cat-card" style="transition-delay:{{ loop.index0 * 60 }}ms;">
+      <a href="{{ card.href }}" target="_blank" rel="noopener" class="reveal bt-card bt-surface bt-cat-card"{{ track.attrs('product_click', card.title, 'product_grid', card) }} style="transition-delay:{{ loop.index0 * 60 }}ms;">
         <div class="bt-icon-box bt-icon-box--lg">
           <img src="{{ card.image }}" alt="">
         </div>
         <div class="bt-cat-body">
-          <div class="bt-card-title">{% if card.biotium_choice %}{% set w = card.title.rsplit(' ', 1) %}{{ w[0] if w|length > 1 }} <span style="white-space:nowrap">{{ w[-1] }}<span class="bt-choice-badge" tabindex="0" role="link" aria-label="About Biotium Choice" data-href="https://biotium.com/technology/primary-secondary-antibody-conjugates/primary-antibody-conjugates/#biotiumchoice">
+          <div class="bt-card-title">{% if card.biotium_choice %}{% set w = card.title.rsplit(' ', 1) %}{{ w[0] if w|length > 1 }} <span style="white-space:nowrap">{{ w[-1] }}<span class="bt-choice-badge" tabindex="0" role="link" aria-label="About Biotium Choice"{{ track.attrs('product_click', 'biotium_choice_program', 'product_grid') }} data-href="https://biotium.com/technology/primary-secondary-antibody-conjugates/primary-antibody-conjugates/#biotiumchoice">
             <img src="{{ shared_path }}/biotium-choice-icon.svg" alt="Biotium Choice">
             <span class="bt-choice-tip">Biotium Choice: validated &amp; optimized</span>
           </span></span>{% else %}{{ card.title }}{% endif %}</div>

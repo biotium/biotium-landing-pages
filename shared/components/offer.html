@@ -1,4 +1,5 @@
 {% import '_icons.html' as i %}
+{% import '_track.html' as track %}
 <!-- Offer: a feature card for a sale or promotion, with a terms panel -->
 <div id="{{ section.id }}" class="bt-section bt-section--flush-top">
   <div class="bt-wrap">
@@ -15,7 +16,7 @@
 {% endif %}
         <p class="bt-lead">{{ section.lead }}</p>
       </div>
-      <a href="{{ section.cta.href }}"{{ i.target(section.cta.href) }} class="bt-btn-primary">
+      <a href="{{ section.cta.href }}"{{ i.target(section.cta.href) }} class="bt-btn-primary"{% if not section.cta.href.startswith('#') %}{{ track.attrs('product_click', section.id ~ '_cta', 'product_grid', section.cta) }}{% endif %}>
         {{ section.cta.label }}
         {{ i.go(section.cta.href) }}
       </a>

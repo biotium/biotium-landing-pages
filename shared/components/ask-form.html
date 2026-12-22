@@ -35,7 +35,7 @@
       </div>
       <div class="bt-rec-done bt-rec-mailed" role="status" aria-live="polite">
         <div class="bt-h3">Almost there: hit send in your email app.</div>
-        <p class="bt-lead">We opened an email to <a href="mailto:techsupport@biotium.com" class="bt-a">techsupport@biotium.com</a> with your details filled in. If nothing opened, write to that address and we'll take it from there.</p>
+        <p class="bt-lead">We opened an email to <a href="mailto:techsupport@biotium.com" class="bt-a" data-track="scientist_contact_click" data-track-label="ask_form_support_email" data-track-placement="footer">techsupport@biotium.com</a> with your details filled in. If nothing opened, write to that address and we'll take it from there.</p>
       </div>
     </div>
   </div>
@@ -59,6 +59,8 @@
       var body = 'Name: ' + d.firstname + '\nEmail: ' + d.email + '\n\nMy experiment:\n' + d.message + '\n\n(Sent from the Biotium {{ event.short_name }} page)';
       window.location.href = 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent('{{ event.short_name }}: product recommendations for my experiment') + '&body=' + encodeURIComponent(body);
       card.classList.add('is-mailed');
+      /* Opening the email app is a contact click, not a sent inquiry */
+      if (window.btTrack) window.btTrack('scientist_contact_click', 'ask_form_email_app', 'footer');
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();

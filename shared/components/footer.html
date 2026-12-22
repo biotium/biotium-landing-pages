@@ -1,4 +1,5 @@
 <!-- Footer -->
+{% import '_track.html' as track %}
 <div class="bt-footer">
   <div class="bt-wrap">
     <div class="bt-footer-top">
@@ -10,7 +11,7 @@
       </div>
       <div class="bt-footer-links">
 {% for link in footer.links %}
-        <a href="{{ link.href }}" target="_blank" rel="noopener" class="bt-footer-link">{{ link.label }}</a>
+        <a href="{{ link.href }}" target="_blank" rel="noopener" class="bt-footer-link"{% if link.track %}{{ track.attrs('product_click', link.label, 'footer', link) }}{% endif %}>{{ link.label }}</a>
 {% endfor %}
       </div>
     </div>
