@@ -61,7 +61,7 @@ Everything else still goes through a pull request for Manny to merge: changes to
 ## Analytics (GA4 click tracking)
 
 - HubSpot loads Google Tag Manager (`GTM-5TDJBX5`) through `{{ standard_header_includes }}`, with Consent Mode v2 defaulting to denied; GTM loads only after the HubSpot cookie banner grants analytics. GA4 is configured inside that container. Never add a second Google tag to these pages.
-- GA4 Enhanced Measurement covers PDF downloads (`file_download`) and outbound links (`click`). Don't add custom events for those.
+- Clicks GA4 or the container already count get no custom event: PDF links (Enhanced Measurement `file_download`, plus the container's `pdf_click`), links off biotium.com (Enhanced Measurement `click`, plus `outgoing_link_clicks`) and `mailto:` links (`email_click`). The GA4 property is `G-X4N0G0BL1C`.
 - Everything else worth counting sends one custom event, `landing_page_action`, pushed to GTM's `dataLayer` by the helper at the end of `shared/landing-page.js`. Parameters: `landing_page` (event folder name), `action_type` (`product_click`, `sample_request_click`, `scientist_contact_click`, `resource_click`), `action_label` (fixed slug), `placement` (`hero`, `product_grid`, `resources`, `footer`). Anything outside those lists is dropped.
 - Mark a link with `{{ track.attrs(type, label, placement) }}` from `shared/components/_track.html`; a link's `page.yaml` entry can override with `track: {type: ..., label: ...}` (footer links are tracked only when they have `track:`). From a script, call `window.btTrack(type, label, placement)`.
 - The helper sends nothing before analytics consent, stops on withdrawal or opt-out, never replays earlier clicks, never sends page text, form contents or URLs, and never delays navigation.
